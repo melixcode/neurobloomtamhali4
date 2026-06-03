@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroBloom - Educational Speech & Language SaaS</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="welcome-active">
+
+    <div id="welcome-overlay" class="welcome-overlay">
+        <div class="welcome-card">
+            <div class="bot-avatar-container">
+                <div class="neuro-bot-face">
+                    <div class="bot-eye left"></div>
+                    <div class="bot-eye right"></div>
+                    <div class="bot-smile"></div>
+                </div>
+                <div class="bot-antenna"></div>
+            </div>
+            <h1>Welcome to NeuroBloom</h1>
+            <p class="welcome-subtitle">Your personalized interactive speech and language ecosystem.</p>
+            
+            <div class="mode-selection-container">
+                <button class="mode-btn child-mode" id="btn-child-mode">
+                    <div class="mode-icon">🎒</div>
+                    <h3>Child Portal</h3>
+                    <p>Games, Rewards, Room & Learning Journeys</p>
+                </button>
+                <button class="mode-btn specialist-mode" id="btn-parent-mode">
+                    <div class="mode-icon">📊</div>
+                    <h3>Parent & Therapist</h3>
+                    <p>Clinical Analytics, Tracking & Settings</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <div class="app-container">
+        
+        <aside class="sidebar" id="app-sidebar">
+            <div class="sidebar-brand">
+                <div class="brand-logo">🌱</div>
+                <span class="brand-text">NeuroBloom</span>
+            </div>
+            
+            <nav class="sidebar-menu" id="main-nav-links">
+                <button class="nav-item active" data-target="dashboard-view">
+                    <span class="nav-icon">🏠</span> <span class="nav-label">Dashboard</span>
+                </button>
+                <button class="nav-item" data-target="learning-view">
+                    <span class="nav-icon">📚</span> <span class="nav-label">Learning Paths</span>
+                </button>
+                <button class="nav-item" data-target="speech-view">
+                    <span class="nav-icon">🗣️</span> <span class="nav-label">Speech Lab</span>
+                </button>
+                <button class="nav-item" data-target="games-view">
+                    <span class="nav-icon">🎮</span> <span class="nav-label">Game Arcade</span>
+                </button>
+                <button class="nav-item" data-target="room-view">
+                    <span class="nav-icon">🛋️</span> <span class="nav-label">My Room</span>
+                </button>
+                <button class="nav-item" data-target="shop-view">
+                    <span class="nav-icon">🏪</span> <span class="nav-label">Bloom Shop</span>
+                </button>
+                <button class="nav-item" data-target="profile-view">
+                    <span class="nav-icon">👤</span> <span class="nav-label">My Profile</span>
+                </button>
+                <button class="nav-item separator-top" data-target="therapist-view" id="nav-therapist-link">
+                    <span class="nav-icon">🩺</span> <span class="nav-label">Therapist Hub</span>
+                </button>
+                <button class="nav-item" data-target="premium-view">
+                    <span class="nav-icon">⭐</span> <span class="nav-label">Premium Plans</span>
+                </button>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-summary-badge" id="sidebar-profile-trigger">
+                    <div class="summary-avatar" id="summary-avatar-icon">🐱</div>
+                    <div class="summary-info">
+                        <div class="summary-name" id="summary-user-name">Explorer</div>
+                        <div class="summary-meta">Level <span id="summary-level-val">1</span></div>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            
+            <header class="top-dashboard-bar">
+                <div class="view-title-area">
+                    <h2 id="current-view-title">Dashboard</h2>
+                </div>
+                <div class="stats-dashboard-row">
+                    <div class="stat-widget xp-widget">
+                        <span class="widget-icon">✨</span>
+                        <div class="widget-data">
+                            <span class="widget-value" id="global-xp-display">0</span>
+                            <span class="widget-label">Total XP</span>
+                        </div>
+                    </div>
+                    <div class="stat-widget level-widget">
+                        <span class="widget-icon">🏆</span>
+                        <div class="widget-data">
+                            <span class="widget-value" id="global-level-display">1</span>
+                            <span class="widget-label">Current Level</span>
+                        </div>
+                    </div>
+                    <div class="stat-widget streak-widget">
+                        <span class="widget-icon">🔥</span>
+                        <div class="widget-data">
+                            <span class="widget-value" id="global-streak-display">1</span>
+                            <span class="widget-label">Day Streak</span>
+                        </div>
+                    </div>
+                    <div class="stat-widget goal-widget">
+                        <span class="widget-icon">🎯</span>
+                        <div class="widget-data">
+                            <div class="progress-mini-bar"><div class="progress-mini-fill" id="global-goal-fill" style="width: 0%;"></div></div>
+                            <span class="widget-label">Daily Goal (<span id="global-goal-percent">0</span>%)</span>
+                        </div>
+                    </div>
+                    <button class="portal-switch-btn" id="portal-toggle-btn">Switch Portal</button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                
+                <section id="dashboard-view" class="app-view active-view">
+                    <div class="dashboard-grid">
+                        <div class="dash-card welcome-robot-card span-2">
+                            <div class="robot-card-graphic">
+                                <div class="neuro-bot-face mini">
+                                    <div class="bot-eye left"></div>
+                                    <div class="bot-eye right"></div>
+                                    <div class="bot-smile"></div>
+                                </div>
+                            </div>
+                            <div class="robot-card-body">
+                                <h3 id="dashboard-greeting">Hello, Active Learner!</h3>
+                                <p id="dashboard-robot-msg">NeuroBot is thrilled to see you today. Your brain is ready to bloom! Complete your Speech Lab or jump into the Syllable Train to smash your daily milestones.</p>
+                            </div>
+                        </div>
+
+                        <div class="dash-card emotion-tracker-card">
+                            <h3>Check-in Arena</h3>
+                            <p class="card-subtitle">How are you feeling at this moment?</p>
+                            <div class="emotion-selection-grid">
+                                <button class="emotion-btn" data-emotion="Happy"><span>😊</span>Happy</button>
+                                <button class="emotion-btn" data-emotion="Excited"><span>🤩</span>Excited</button>
+                                <button class="emotion-btn" data-emotion="Neutral"><span>😐</span>Neutral</button>
+                                <button class="emotion-btn" data-emotion="Sad"><span>😢</span>Sad</button>
+                                <button class="emotion-btn" data-emotion="Tired"><span>🥱</span>Tired</button>
+                            </div>
+                            <div class="emotion-note-area">
+                                <input type="text" id="emotion-note-input" placeholder="Add optional thoughts or notes..." autocomplete="off">
+                                <button class="primary-action-btn" id="save-emotion-btn">Save State</button>
+                            </div>
+                        </div>
+
+                        <div class="dash-card quick-access-card">
+                            <h3>Quick Activities</h3>
+                            <div class="quick-links-vertical">
+                                <div class="quick-link-item" onclick="switchView('learning-view')">
+                                    <div class="ql-icon">📚</div>
+                                    <div class="ql-info"><h5>Continue Pathway</h5><p>Jump directly to your next speech lesson</p></div>
+                                    <div class="ql-arrow">➔</div>
+                                </div>
+                                <div class="quick-link-item" onclick="switchView('games-view')">
+                                    <div class="ql-icon">🎮</div>
+                                    <div class="ql-info"><h5>Play Syllable Train</h5><p>Earn rapid XP and practice sounds</p></div>
+                                    <div class="ql-arrow">➔</div>
+                                </div>
+                                <div class="quick-link-item" onclick="switchView('room-view')">
+                                    <div class="ql-icon">🛋️</div>
+                                    <div class="ql-info"><h5>Expand Custom Room</h5><p>Check level upgrades and furniture layout</p></div>
+                                    <div class="ql-arrow">➔</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="dash-card progress-overview-card span-2">
+                            <h3>Ecosystem Milestones</h3>
+                            <div class="milestones-horizontal-scroll">
+                                <div class="milestone-box reached">
+                                    <div class="m-box-icon">🎒</div>
+                                    <div class="m-box-title">Level 1</div>
+                                    <div class="m-box-status">Empty Space Unlocked</div>
+                                </div>
+                                <div class="milestone-box" id="m-box-lvl3">
+                                    <div class="m-box-icon">🪑</div>
+                                    <div class="m-box-title">Level 3</div>
+                                    <div class="m-box-status">Study Desk Setup</div>
+                                </div>
+                                <div class="milestone-box" id="m-box-lvl5">
+                                    <div class="m-box-icon">📚</div>
+                                    <div class="m-box-title">Level 5</div>
+                                    <div class="m-box-status">Curated Bookshelf</div>
+                                </div>
+                                <div class="milestone-box" id="m-box-lvl8">
+                                    <div class="m-box-icon">🌿</div>
+                                    <div class="m-box-title">Level 8</div>
+                                    <div class="m-box-status">Ecosystem Plant</div>
+                                </div>
+                                <div class="milestone-box" id="m-box-lvl12">
+                                    <div class="m-box-icon">💡</div>
+                                    <div class="m-box-title">Level 12</div>
+                                    <div class="m-box-status">Luminosity Lamp</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="learning-view" class="app-view">
+                    <div class="learning-path-header">
+                        <h2>Developmental Literacy Path</h2>
+                        <p>Progress sequentially through academic linguistic tiers. Complete assignments to unlock subsequent paths.</p>
+                    </div>
+
+                    <div class="path-vertical-timeline">
+                        <div class="timeline-node completed" id="path-node-letters">
+                            <div class="node-indicator">A</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 1: Basic Phonemes & Letters</h3>
+                                    <span class="node-badge" id="badge-letters">Completed</span>
+                                    <span class="node-xp-reward">+30 XP</span>
+                                </div>
+                                <p>Master critical basic sounds, individual vowels, and dynamic consonant pairings.</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Repeat the primary sound: <strong>"A - B - C"</strong></div>
+                                    <input type="text" class="node-input" id="input-letters" placeholder="Type the sounds you reviewed..." value="A B C">
+                                    <button class="node-submit-btn" onclick="completeLearningNode('letters', 30)">Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-node active" id="path-node-syllables">
+                            <div class="node-indicator">BA</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 2: Dual Phoneme Syllables</h3>
+                                    <span class="node-badge" id="badge-syllables">Active</span>
+                                    <span class="node-xp-reward">+40 XP</span>
+                                </div>
+                                <p>Blending individual consonant structures with vowels seamlessly (e.g., BA, ME, LO, RE).</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Blend the structure: <strong>"BA - NA - NA"</strong></div>
+                                    <input type="text" class="node-input" id="input-syllables" placeholder="Type the structured syllable segment...">
+                                    <button class="node-submit-btn" onclick="completeLearningNode('syllables', 40)">Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-node locked" id="path-node-words">
+                            <div class="node-indicator">🐱</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 3: Core Morphological Words</h3>
+                                    <span class="node-badge" id="badge-words">Locked</span>
+                                    <span class="node-xp-reward">+50 XP</span>
+                                </div>
+                                <p>Transforming complex multi-syllable structures into absolute operational words.</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Read the complete word layout: <strong>"CATAMOUNTAIN"</strong></div>
+                                    <input type="text" class="node-input" id="input-words" placeholder="Type the structural word matches..." disabled>
+                                    <button class="node-submit-btn" onclick="completeLearningNode('words', 50)" disabled>Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-node locked" id="path-node-verbs">
+                            <div class="node-indicator">🏃</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 4: Action Verbs & Predicates</h3>
+                                    <span class="node-badge" id="badge-verbs">Locked</span>
+                                    <span class="node-xp-reward">+60 XP</span>
+                                </div>
+                                <p>Understanding action-based indicators and runtime predicates for functional conversation.</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Express the functional action: <strong>"RUNNING FAST"</strong></div>
+                                    <input type="text" class="node-input" id="input-verbs" placeholder="Type the predicate sequence..." disabled>
+                                    <button class="node-submit-btn" onclick="completeLearningNode('verbs', 60)" disabled>Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-node locked" id="path-node-nouns">
+                            <div class="node-indicator">🏢</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 5: Categorical Object Nouns</h3>
+                                    <span class="node-badge" id="badge-nouns">Locked</span>
+                                    <span class="node-xp-reward">+60 XP</span>
+                                </div>
+                                <p>Advanced identification matrices for naming objects, architectural entities, and conceptual parameters.</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Identify the target entity: <strong>"ACADEMIC LAB"</strong></div>
+                                    <input type="text" class="node-input" id="input-nouns" placeholder="Type the structural objective noun..." disabled>
+                                    <button class="node-submit-btn" onclick="completeLearningNode('nouns', 60)" disabled>Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="timeline-node locked" id="path-node-sentences">
+                            <div class="node-indicator">💬</div>
+                            <div class="node-content">
+                                <div class="node-header">
+                                    <h3>Tier 6: Syntax & Complex Sentences</h3>
+                                    <span class="node-badge" id="badge-sentences">Locked</span>
+                                    <span class="node-xp-reward">+100 XP</span>
+                                </div>
+                                <p>Synthesizing all previous linguistic categories into fluid, grammatical paragraphs and dialogues.</p>
+                                <div class="node-interactive-zone">
+                                    <div class="prompt-text">Recite complex functional clause: <strong>"The brilliant bot helps me speak elegantly."</strong></div>
+                                    <input type="text" class="node-input" id="input-sentences" placeholder="Type the complete complex phrase structure..." disabled>
+                                    <button class="node-submit-btn" onclick="completeLearningNode('sentences', 100)" disabled>Verify & Log Completion</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="speech-view" class="app-view">
+                    <div class="speech-lab-layout">
+                        <div class="lab-control-panel">
+                            <h3>Speech Laboratory & Motor Skills</h3>
+                            <p>Select specialized vocal, oral motor, or phonetic articulation drills.</p>
+                            
+                            <div class="exercise-selection-list">
+                                <button class="exercise-select-card active" data-ex="letter-p">
+                                    <span class="ex-badge-icon">🔤</span>
+                                    <div class="ex-card-details">
+                                        <h4>Phonetic Letter Drill</h4>
+                                        <p>Vocalize specific vowel & consonant targets</p>
+                                    </div>
+                                </button>
+                                <button class="exercise-select-card" data-ex="syllable-p">
+                                    <span class="ex-badge-icon">🧩</span>
+                                    <div class="ex-card-details">
+                                        <h4>Structural Syllable Loops</h4>
+                                        <p>Dynamic rhythmic pairing arrays</p>
+                                    </div>
+                                </button>
+                                <button class="exercise-select-card" data-ex="word-p">
+                                    <span class="ex-badge-icon">📋</span>
+                                    <div class="ex-card-details">
+                                        <h4>Lexical Word Repetitions</h4>
+                                        <p>Multi-syllable phoneme structures</p>
+                                    </div>
+                                </button>
+                                <button class="exercise-select-card" data-ex="sentence-p">
+                                    <span class="ex-badge-icon">🗣️</span>
+                                    <div class="ex-card-details">
+                                        <h4>Fluid Sentence Flows</h4>
+                                        <p>Prosody, syntax, and voice modulation</p>
+                                    </div>
+                                </button>
+                                <button class="exercise-select-card" data-ex="lip-e">
+                                    <span class="ex-badge-icon">👄</span>
+                                    <div class="ex-card-details">
+                                        <h4>Motor Lip Activation</h4>
+                                        <p>Pucker, smile stretch, and tension cycles</p>
+                                    </div>
+                                </button>
+                                <button class="exercise-select-card" data-ex="tongue-e">
+                                    <span class="ex-badge-icon">👅</span>
+                                    <div class="ex-card-details">
+                                        <h4>Motor Tongue Placement</h4>
+                                        <p>Elevation, lateral stabilization reps</p>
+                                    </div>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="lab-execution-sandbox">
+                            <div class="sandbox-card">
+                                <div class="exercise-meta-info">
+                                    <span class="ex-category-tag" id="lab-ex-category">Phonetic Drill</span>
+                                    <h3 id="lab-ex-title">Phonetic Letter Drill</h3>
+                                    <p id="lab-ex-desc">Focus carefully on standard dental-labial tracking during initialization.</p>
+                                </div>
+
+                                <div class="vocal-target-box">
+                                    <span class="target-label">TARGET INSTRUCTION</span>
+                                    <div class="target-main-phrase" id="lab-ex-target">P - B - T - D</div>
+                                    <button class="audio-playback-btn" id="lab-play-audio-btn">🔊 Play Target Audio Guidance</button>
+                                </div>
+
+                                <div class="microphone-interface-module">
+                                    <div class="mic-status-row">
+                                        <div class="mic-status-light" id="mic-indicator"></div>
+                                        <span class="mic-status-text" id="mic-status-label">Microphone Idle</span>
+                                    </div>
+                                    
+                                    <div class="audio-visualization-container">
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                        <div class="simulated-wave-bar"></div>
+                                    </div>
+
+                                    <div class="mic-action-buttons">
+                                        <button class="mic-btn mic-start" id="mic-start-btn">🎙️ Start Audio Capture</button>
+                                        <button class="mic-btn mic-stop" id="mic-stop-btn" disabled>🛑 Stop & Process</button>
+                                    </div>
+
+                                    <div class="speech-result-feedback" id="speech-feedback-block" style="display:none;">
+                                        <div class="feedback-metric">
+                                            <strong>Speech Accuracy Rate:</strong> <span id="speech-accuracy-val">94%</span>
+                                        </div>
+                                        <div class="feedback-metric">
+                                            <strong>Linguistic Matching:</strong> <span class="match-success" id="speech-match-status">High Correspondence Detected</span>
+                                        </div>
+                                        <p class="feedback-narrative" id="speech-feedback-text">Excellent structural vocal resonance. The motor sequences match standard target trajectories perfectly (+15 XP Allocated).</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="games-view" class="app-view">
+                    <div class="games-navigation-tabs">
+                        <button class="game-tab-btn active" data-game="train">Syllable Train</button>
+                        <button class="game-tab-btn" data-game="stairs">Syllable Stairs</button>
+                        <button class="game-tab-btn" data-game="fishing">Deep Sea Fishing</button>
+                        <button class="game-tab-btn" data-game="balloon">Balloon Inflator</button>
+                        <button class="game-tab-btn" data-game="wheel">Phonetic Letter Wheel</button>
+                    </div>
+
+                    <div class="game-viewport-wrapper">
+                        
+                        <div id="game-module-train" class="game-module active-module">
+                            <div class="game-score-overlay">
+                                <div>Wagon Position: <span id="train-position">1</span>/5</div>
+                                <div>Fault Index: <span id="train-faults">0</span>/3</div>
+                            </div>
+                            <div class="game-canvas-area train-theme">
+                                <div class="train-track-line"></div>
+                                
+                                <div class="train-locomotive">
+                                    <div class="loco-cabin"></div>
+                                    <div class="loco-engine"></div>
+                                    <div class="loco-chimney"><div class="smoke-puff"></div></div>
+                                    <div class="train-wheel w1"></div>
+                                    <div class="train-wheel w2"></div>
+                                </div>
+
+                                <div class="wagons-container" id="train-wagons-render">
+                                    </div>
+
+                                <div class="game-avatar-actor" id="train-player-actor">👦</div>
+                            </div>
+                            
+                            <div class="game-controls-panel">
+                                <div class="game-prompt-display">
+                                    Identify the core target missing sequence to build <strong>"BANANA"</strong>: Target Syllable 2 is <span class="target-highlight" id="train-target-clue">NA</span>
+                                </div>
+                                <div class="game-options-row" id="train-options-container">
+                                    </div>
+                                <div class="game-management-actions">
+                                    <button class="control-action-btn start" id="train-start-btn">Initialize Game Sequence</button>
+                                    <button class="control-action-btn restart" id="train-restart-btn">Reset Grid Parameters</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="game-module-stairs" class="game-module">
+                            <div class="game-score-overlay">
+                                <div>Current Stair Index: <span id="stairs-level-val">0</span>/6</div>
+                            </div>
+                            <div class="game-canvas-area stairs-theme">
+                                <div class="stairs-structure-container" id="stairs-render-grid">
+                                    </div>
+                                <div class="stairs-actor" id="stairs-player-actor">🏃</div>
+                            </div>
+                            <div class="game-controls-panel">
+                                <div class="game-prompt-display">
+                                    Identify the perfect matching syllable segment for: <strong id="stairs-prompt-word">AP-PLE</strong>. Select:
+                                </div>
+                                <div class="game-options-row" id="stairs-options-container"></div>
+                                <div class="game-management-actions">
+                                    <button class="control-action-btn start" id="stairs-start-btn">Start Stair Climbing</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="game-module-fishing" class="game-module">
+                            <div class="game-score-overlay">
+                                <div>Fish Captured: <span id="fishing-count-val">0</span>/3</div>
+                            </div>
+                            <div class="game-canvas-area fishing-theme">
+                                <div class="fishing-boat">🛶<div class="fisherman-rod"></div></div>
+                                <div class="sea-water-body" id="fishing-sea-render">
+                                    </div>
+                            </div>
+                            <div class="game-controls-panel">
+                                <div class="game-prompt-display">
+                                    Hook the aquatic letter sequence matching vowel: <strong id="fishing-prompt-target">E</strong>
+                                </div>
+                                <div class="game-options-row" id="fishing-options-container"></div>
+                                <div class="game-management-actions">
+                                    <button class="control-action-btn start" id="fishing-start-btn">Deploy Fishing Net</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="game-module-balloon" class="game-module">
+                            <div class="game-score-overlay">
+                                <div>Inflation Level: <span id="balloon-size-val">30</span>%</div>
+                            </div>
+                            <div class="game-canvas-area balloon-theme">
+                                <div class="balloon-element" id="target-balloon-object">🎈</div>
+                                <div class="confetti-holder" id="balloon-confetti"></div>
+                            </div>
+                            <div class="game-controls-panel">
+                                <div class="game-prompt-display">
+                                    Correct phonetic recognition expands the operational balloon. Identify syllable structure for <strong>"ORANGE"</strong>:
+                                </div>
+                                <div class="game-options-row" id="balloon-options-container"></div>
+                                <div class="game-management-actions">
+                                    <button class="control-action-btn start" id="balloon-start-btn">Calibrate Inflator</button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="game-module-wheel" class="game-module">
+                            <div class="game-score-overlay">
+                                <div>Successful Combinations: <span id="wheel-wins-val">0</span>/3</div>
+                            </div>
+                            <div class="game-canvas-area wheel-theme">
+                                <div class="wheel-pointer-arrow">👇</div>
+                                <div class="spinning-wheel-disc" id="wheel-disc-element">
+                                    <div class="wheel-sector" style="transform: rotate(0deg)"><span>B</span></div>
+                                    <div class="wheel-sector" style="transform: rotate(60deg)"><span>M</span></div>
+                                    <div class="wheel-sector" style="transform: rotate(120deg)"><span>S</span></div>
+                                    <div class="wheel-sector" style="transform: rotate(180deg)"><span>L</span></div>
+                                    <div class="wheel-sector" style="transform: rotate(240deg)"><span>R</span></div>
+                                    <div class="wheel-sector" style="transform: rotate(300deg)"><span>K</span></div>
+                                </div>
+                            </div>
+                            <div class="game-controls-panel">
+                                <div class="game-prompt-display">
+                                    Spin the phonetic letter wheel. Form active operational concepts with the landing letter structure!
+                                </div>
+                                <div class="wheel-interactive-input-row">
+                                    <div class="selected-wheel-letter-badge">Current Letter: <span id="wheel-landed-letter">B</span></div>
+                                    <input type="text" id="wheel-word-input" placeholder="Type a word starting with this letter..." class="node-input">
+                                    <button class="primary-action-btn" id="wheel-submit-word-btn">Verify Concept</button>
+                                </div>
+                                <div class="game-management-actions">
+                                    <button class="control-action-btn start" id="wheel-spin-btn">Spin Structural Wheel</button>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <section id="room-view" class="app-view">
+                    <div class="room-architecture-layout">
+                        <div class="room-visualizer-card">
+                            <div class="room-canvas-container" id="room-isometric-canvas">
+                                <div class="room-walls-background"></div>
+                                <div class="room-floor-surface"></div>
+                                
+                                <div class="room-item desk-item unlocked-item" id="room-desk-element">🪑 <div class="item-label">Study Desk (Lvl 3)</div></div>
+                                <div class="room-item bookshelf-item unlocked-item" id="room-bookshelf-element">📚 <div class="item-label">Bookshelf (Lvl 5)</div></div>
+                                <div class="room-item plant-item unlocked-item" id="room-plant-element">🌿 <div class="item-label">Ecosystem Plant (Lvl 8)</div></div>
+                                <div class="room-item lamp-item unlocked-item" id="room-lamp-element">💡 <div class="item-label">Luminosity Lamp (Lvl 12)</div></div>
+                                <div class="room-item decor-item unlocked-item" id="room-decor-element">🎨 <div class="item-label">Wall Decor (Lvl 15)</div></div>
+                                <div class="room-item expand-item unlocked-item" id="room-expand-element">🚀 <div class="item-label">Expanded Layout (Lvl 20)</div></div>
+
+                                <div id="room-purchased-slots-container"></div>
+                            </div>
+                        </div>
+
+                        <div class="room-status-panel">
+                            <h3>My Neuro-Ecosystem Room</h3>
+                            <p>Your physical room structural layout scales synchronously with your academic level and milestones.</p>
+                            
+                            <div class="room-level-tracker-widget">
+                                <div class="rtl-meta">Current Level Tracking Status: <strong>Level <span id="room-current-level-label">1</span></strong></div>
+                                <div class="progress-mini-bar"><div class="progress-mini-fill" id="room-level-progress-bar" style="width: 10%;"></div></div>
+                            </div>
+
+                            <div class="room-inventory-block">
+                                <h4>Equipped Inventory Upgrades</h4>
+                                <div class="inventory-grid-list" id="room-equipped-inventory-render">
+                                    <div class="inv-slot-empty">No store equipment equipped currently. Accumulate items via Bloom Shop.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="shop-view" class="app-view">
+                    <div class="shop-header-row">
+                        <div>
+                            <h2>Bloom E-Commerce & Rewards Shop</h2>
+                            <p>Utilize your hard-earned XP currency units to purchase premium accessories and environmental enhancements.</p>
+                        </div>
+                        <div class="shop-currency-badge">
+                            Available Balance: <strong id="shop-xp-balance-val">0</strong> XP ✨
+                        </div>
+                    </div>
+
+                    <div class="shop-category-filters">
+                        <button class="shop-filter-btn active" data-cat="all">All Items</button>
+                        <button class="shop-filter-btn" data-cat="furniture">Furniture Elements</button>
+                        <button class="shop-filter-btn" data-cat="decorations">Interior Decor</button>
+                        <button class="shop-filter-btn" data-cat="outfits">Avatar Wardrobe</button>
+                        <button class="shop-filter-btn" data-cat="themes">Portal Color Schemes</button>
+                    </div>
+
+                    <div class="shop-products-grid" id="shop-items-container-grid">
+                        </div>
+                </section>
+
+                <section id="profile-view" class="app-view">
+                    <div class="profile-layout-grid">
+                        <div class="profile-identity-card">
+                            <div class="profile-avatar-customizer">
+                                <div class="profile-avatar-large" id="profile-avatar-display">🐱</div>
+                                <div class="avatar-carousel-controls">
+                                    <button class="carousel-arrow" id="avatar-prev">◀</button>
+                                    <span class="avatar-selection-label">Select Avatar Icon</span>
+                                    <button class="carousel-arrow" id="avatar-next">▶</button>
+                                </div>
+                            </div>
+
+                            <div class="profile-input-form-group">
+                                <label for="profile-username-input">Clinical/User Identifier Alias</label>
+                                <input type="text" id="profile-username-input" class="node-input" value="Active Explorer">
+                                
+                                <label for="profile-age-input">Age Parameter</label>
+                                <input type="number" id="profile-age-input" class="node-input" value="7">
+
+                                <button class="primary-action-btn" id="profile-save-settings-btn" style="width: 100%; margin-top: 15px;">Commit Profile Mutations</button>
+                            </div>
+                        </div>
+
+                        <div class="profile-statistics-dashboard">
+                            <h3>System Analytics & Badges</h3>
+                            
+                            <div class="stats-numeric-summary-grid">
+                                <div class="num-stat-box">
+                                    <div class="ns-val" id="prof-stat-xp">0</div>
+                                    <div class="ns-lbl">XP Aggregated</div>
+                                </div>
+                                <div class="num-stat-box">
+                                    <div class="ns-val" id="prof-stat-level">1</div>
+                                    <div class="ns-lbl">Current Tier Level</div>
+                                </div>
+                                <div class="num-stat-box">
+                                    <div class="ns-val" id="prof-stat-streak">1</div>
+                                    <div class="ns-lbl">Active Daily Streak</div>
+                                </div>
+                                <div class="num-stat-box">
+                                    <div class="ns-val" id="prof-stat-purchases">0</div>
+                                    <div class="ns-lbl">Items Unlocked</div>
+                                </div>
+                            </div>
+
+                            <div class="profile-achievements-section">
+                                <h4>Unlocked Milestone Badges</h4>
+                                <div class="achievements-flex-list">
+                                    <div class="badge-item earned">
+                                        <div class="b-icon">🚀</div>
+                                        <div class="b-meta"><h5>Genesis Phase</h5><p>Initialized application portal onboarding</p></div>
+                                    </div>
+                                    <div class="badge-item" id="badge-item-talker">
+                                        <div class="b-icon">🗣️</div>
+                                        <div class="b-meta"><h5>Vocal Master</h5><p>Logged audio exercises successfully</p></div>
+                                    </div>
+                                    <div class="badge-item" id="badge-item-gamer">
+                                        <div class="b-icon">🏆</div>
+                                        <div class="b-meta"><h5>Arcade Champion</h5><p>Finished game iterations without faults</p></div>
+                                    </div>
+                                    <div class="badge-item" id="badge-item-spender">
+                                        <div class="b-icon">💎</div>
+                                        <div class="b-meta"><h5>Wealth Expansion</h5><p>Purchased first item from Bloom Shop</p></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="therapist-view" class="app-view">
+                    <div class="therapist-dashboard-container">
+                        <div class="therapist-header-summary">
+                            <h2>Clinical Practitioner & Guardian Analytics Hub</h2>
+                            <p>Real-time telemetry, quantitative phoneme accuracy charts, and cognitive emotion logging parameters.</p>
+                        </div>
+
+                        <div class="analytics-charts-grid-row">
+                            <div class="analytics-chart-card">
+                                <h4>Linguistic Progress Over Time (XP Accumulation)</h4>
+                                <div class="canvas-render-wrapper">
+                                    <canvas id="chart-xp-growth" width="450" height="220"></canvas>
+                                </div>
+                            </div>
+                            
+                            <div class="analytics-chart-card">
+                                <h4>Weekly Phoneme Accuracy Tracking (%)</h4>
+                                <div class="canvas-render-wrapper">
+                                    <canvas id="chart-speech-accuracy" width="450" height="220"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="analytics-charts-grid-row" style="margin-top: 25px;">
+                            <div class="analytics-chart-card">
+                                <h4>Emotion Check-In Trend Analysis</h4>
+                                <div class="canvas-render-wrapper">
+                                    <canvas id="chart-emotion-trends" width="450" height="220"></canvas>
+                                </div>
+                            </div>
+
+                            <div class="analytics-chart-card">
+                                <h4>Core Activity Distribution Matrix</h4>
+                                <div class="canvas-render-wrapper">
+                                    <canvas id="chart-activity-matrix" width="450" height="220"></canvas>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="clinical-logs-data-grid">
+                            <div class="logs-card-widget">
+                                <h4>Historical Checked-In Log Datastream</h4>
+                                <div class="table-scroll-wrapper">
+                                    <table class="clinical-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Timestamp Phase</th>
+                                                <th>Reported Affect</th>
+                                                <th>Qualitative Practitioner Notes</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="therapist-emotions-tbody">
+                                            </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="logs-card-widget">
+                                <h4>Linguistic Learning Paths Status Checklist</h4>
+                                <div class="checklist-vertical-status" id="therapist-paths-checklist">
+                                    </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section id="premium-view" class="app-view">
+                    <div class="premium-plans-hero">
+                        <h2>Unlock Enterprise Level Communication Capabilities</h2>
+                        <p>Incorporate dedicated AI speech parsing tools, advanced metric storage, and matching therapist evaluation portals.</p>
+                    </div>
+
+                    <div class="premium-subscription-tier-cards-row">
+                        <div class="sub-tier-card" id="tier-card-starter">
+                            <div class="tier-accent-line starter-line"></div>
+                            <div class="tier-pricing-header">
+                                <h4>Starter Package Tier</h4>
+                                <div class="price-display-wrapper">
+                                    <span class="currency-unit">₺</span>
+                                    <span class="main-amount">250</span>
+                                    <span class="billing-cycle">/ month</span>
+                                </div>
+                            </div>
+                            <ul class="tier-features-bullet-list">
+                                <li>Full Access to 5 Interconnected Game Systems</li>
+                                <li>Basic Core Isometric Room Architecture Scaling</li>
+                                <li>Local Storage Telemetry Engine Logs</li>
+                                <li>Standard Phonetic Speech Lab Exercises</li>
+                            </ul>
+                            <button class="tier-cta-button active" id="btn-buy-starter" onclick="simulatePremiumPurchase('Starter Package Tier', 250)">Activate Starter Subscription</button>
+                        </div>
+
+                        <div class="sub-tier-card premium-highlighted-card" id="tier-card-therapist">
+                            <div class="premium-badge-ribbon">Highly Recommended</div>
+                            <div class="tier-accent-line expert-line"></div>
+                            <div class="tier-pricing-header">
+                                <h4>Therapist Supported Package</h4>
+                                <div class="price-display-wrapper">
+                                    <span class="currency-unit">₺</span>
+                                    <span class="main-amount">900</span>
+                                    <span class="billing-cycle">/ month</span>
+                                </div>
+                            </div>
+                            <ul class="tier-features-bullet-list">
+                                <li>All Features of the Basic Starter Tier Modules</li>
+                                <li>Comprehensive Multi-Canvas Practitioner Dashboards</li>
+                                <li>Direct Cloud Simulation Telemetry Exports</li>
+                                <li>Advanced Speech Analysis AI Accuracy Logs</li>
+                                <li>Dedicated Interactive Virtual Avatar Customization Packs</li>
+                            </ul>
+                            <button class="tier-cta-button active" id="btn-buy-therapist" onclick="simulatePremiumPurchase('Therapist Supported Package', 900)">Deploy Clinical Enterprise Option</button>
+                        </div>
+                    </div>
+
+                    <div class="active-subscription-status-banner-card" id="premium-active-status-card">
+                        <div class="banner-icon-container">🎉</div>
+                        <div class="banner-details-text">
+                            <h4>Active Active Licensing System Detected</h4>
+                            <p>Your current active workspace profile is verified under plan category: <strong id="active-plan-name-label">None</strong></p>
+                        </div>
+                        <button class="neutral-action-btn" onclick="clearPremiumLicense()">De-authorize Active License</button>
+                    </div>
+                </section>
+
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
